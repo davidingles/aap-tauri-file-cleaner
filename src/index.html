@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri File Cleaner</title>
+    <script type="module" src="/main.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>File Cleaner</h1>
+        
+        <div class="controls">
+            <div class="input-group">
+                <label>Ubicación</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="path-display" readonly placeholder="Selecciona una carpeta..." style="flex: 1;" />
+                    <button id="select-folder" class="secondary">Explorar</button>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label>Archivos anteriores a</label>
+                <input type="date" id="date-input" />
+            </div>
+            
+            <button id="scan-btn">Escanear</button>
+        </div>
+
+        <div id="status"></div>
+
+        <div class="results-table-container" id="table-container">
+            <table id="files-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Nombre</th>
+                        <th style="width: 15%;">Tamaño</th>
+                        <th style="width: 20%;">Modificación</th>
+                        <th class="col-path">Ubicación</th>
+                    </tr>
+                </thead>
+                <tbody id="files-body">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="actions" id="actions-panel">
+            <button id="delete-btn" class="danger" style="width: 100%;">Borrar Archivos Seleccionados</button>
+        </div>
+    </main>
+</body>
+</html>
